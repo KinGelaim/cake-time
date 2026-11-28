@@ -2,8 +2,129 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:viewmodels="clr-namespace:CakeTime.Presentation.ViewModels;assembly=CakeTime.Presentation"
+        xmlns:controls="clr-namespace:CakeTime.Presentation.Controls;assembly=CakeTime.Presentation"
+        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="780"
         x:Class="CakeTime.Views.MainWindow"
-        Title="CakeTime">
-    Welcome to Avalonia!
+        x:DataType="viewmodels:MainViewModel"
+        Icon="avares://CakeTime/Assets/Icon.png"
+        Title="Cake Time!"
+        Width="420" Height="780"
+        MinWidth="360" MinHeight="600">
+    <Window.Styles>
+        <Style Selector="Button.nav">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+    </Window.Styles>
+
+    <Panel>
+        <Panel.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#9FF5E4" Offset="0.0144"/>
+                <GradientStop Color="#C9F6AC" Offset="0.6309"/>
+                <GradientStop Color="#C8F7AA" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Panel.Background>
+
+        <Image
+            Source="avares://CakeTime.Presentation/Assets/balloons.png"
+            Opacity="0.4"
+            Stretch="UniformToFill"/>
+
+        <Grid RowDefinitions="Auto, *, Auto">
+            <Grid RowDefinitions="52, 5">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0.23,0.65" EndPoint="0.75,0.35">
+                        <GradientStop Color="#99FFFDFF" Offset="0.38"/>
+                        <GradientStop Color="#99BFF2AD" Offset="0.66"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <controls:OutlinedText
+                    Text="Cake Time!"
+                    FontSize="38"
+                    Fill="#FF8E58"
+                    Stroke="#000000"
+                    StrokeThickness="1.4"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+
+                <Image
+                    Source="avares://CakeTime.Presentation/Assets/cake_icon.png"
+                    Width="46" Height="45"
+                    Stretch="Uniform"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,5,8,0"/>
+
+                <Border Grid.Row="1" Height="5">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#4015AC2C" Offset="0.2"/>
+                            <GradientStop Color="#3043D15F" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+            </Grid>
+
+            <ContentControl
+                Grid.Row="1"
+                Content="{Binding CurrentContent}"/>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*, *, *, *" Margin="0,4,0,4">
+                <Border Grid.ColumnSpan="4">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#50FFFFFF" Offset="0.66"/>
+                            <GradientStop Color="#CCFFC1FB" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <Button Grid.Column="0" Classes="nav" Command="{Binding ShowEventListCommand}">
+                    <StackPanel Orientation="Vertical" Spacing="2">
+                        <Image
+                            Source="avares://CakeTime.Presentation/Assets/events_list_icon.png"
+                            Height="34" Stretch="Uniform"
+                            HorizontalAlignment="Center"/>
+                        <TextBlock Text="События" FontSize="12" Foreground="#000000" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="1" Classes="nav" Command="{Binding ShowCalendarCommand}">
+                    <StackPanel Orientation="Vertical" Spacing="2">
+                        <Image
+                            Source="avares://CakeTime.Presentation/Assets/calendar_icon.png"
+                            Height="34" Stretch="Uniform"
+                            HorizontalAlignment="Center"/>
+                        <TextBlock Text="Календарь" FontSize="12" Foreground="#000000" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="2" Classes="nav" Command="{Binding ShowSettingsCommand}">
+                    <StackPanel Orientation="Vertical" Spacing="2">
+                        <Image
+                            Source="avares://CakeTime.Presentation/Assets/settings_icon.png"
+                            Height="34" Stretch="Uniform"
+                            HorizontalAlignment="Center"/>
+                        <TextBlock Text="Настройки" FontSize="12" Foreground="#000000" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="3" Classes="nav" Command="{Binding ShowEventAddCommand}">
+                    <StackPanel Orientation="Vertical" Spacing="2">
+                        <Image
+                            Source="avares://CakeTime.Presentation/Assets/gift.png"
+                            Height="58" Margin="0,-34,0,0"
+                            Stretch="Uniform"
+                            HorizontalAlignment="Center"/>
+                        <TextBlock Text="Добавить событие" FontSize="12" Foreground="#000000" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Grid>
+    </Panel>
 </Window>

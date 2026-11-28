@@ -1,11 +1,111 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="CakeTime.Presentation.Views.EventListView">
-    <Grid>
-        <TextBlock
-            Text="События"
-            FontSize="32"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"/>
-    </Grid>
+             xmlns:viewmodels="clr-namespace:CakeTime.Presentation.ViewModels;assembly=CakeTime.Presentation"
+             xmlns:models="clr-namespace:CakeTime.Presentation.Models;assembly=CakeTime.Presentation"
+             x:Class="CakeTime.Presentation.Views.EventListView"
+             x:DataType="viewmodels:EventsListViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button.event-item">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding EventsGroups}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:EventDataGroup">
+                    <StackPanel Spacing="0">
+                        <Border
+                            Margin="10,10,10,0"
+                            Padding="0,5"
+                            Width="100"
+                            HorizontalAlignment="Left"
+                            Background="#CC98FE58"
+                            BorderBrush="#3EB489"
+                            BorderThickness="1"
+                            CornerRadius="10">
+                            <TextBlock
+                                Text="{Binding Title}"
+                                HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding Events}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:EventDataView">
+                                    <Button
+                                        Classes="event-item"
+                                        HorizontalAlignment="Stretch">
+                                        <Grid ColumnDefinitions="80,*" RowDefinitions="Auto,*,*">
+                                            <Border
+                                                Grid.Column="0"
+                                                Grid.RowSpan="3"
+                                                Width="60"
+                                                Height="80"
+                                                Margin="0,6"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Background="#70D577"
+                                                BorderBrush="#70D577"
+                                                BorderThickness="5"
+                                                CornerRadius="10">
+                                                <Image
+                                                    Source="{Binding Avatar}"
+                                                    Width="50"
+                                                    Stretch="Uniform"/>
+                                            </Border>
+
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                Grid.Row="0"
+                                                Text="{Binding DaysUntilText}"
+                                                FontSize="13"
+                                                Margin="8,6,0,0"
+                                                VerticalAlignment="Center"/>
+
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                Grid.Row="0"
+                                                Text="{Binding Date, StringFormat='{}{0:dd.MM.yyyy}'}"
+                                                FontSize="13"
+                                                HorizontalAlignment="Right"
+                                                Margin="0,6,8,0"
+                                                VerticalAlignment="Center"/>
+
+                                            <Border
+                                                Grid.Column="1"
+                                                Grid.Row="1"
+                                                Background="#CC3DD9A0"
+                                                CornerRadius="5"
+                                                Margin="8,2">
+                                                <TextBlock
+                                                    Text="{Binding Name}"
+                                                    Margin="8,2,8,6"/>
+                                            </Border>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
 </UserControl>

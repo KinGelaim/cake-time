@@ -1,6 +1,9 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using CakeTime.Application;
+using CakeTime.Domain;
+using CakeTime.Infrastructure;
 using CakeTime.Presentation.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,9 +15,26 @@ public partial class App : Avalonia.Application
 
     public App()
     {
+        // Каталог данных:
+        // Windows: %LOCALAPPDATA%\CakeTime
+        // Android: Context.FilesDir (rezolveруется здесь, Infrastructure остаётся чистой)
+        string dataDirectory;
+#if __ANDROID__
+        dataDirectory = Android.App.Application.Context!.FilesDir!.AbsolutePath;
+#else
+        dataDirectory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "CakeTime");
+#endif
+
         var services = new ServiceCollection();
 
-        services.AddTransient<MainViewModel>();
+        services.AddSingleton<LocalDBService>(_ => new LocalDBService(dataDirectory));
+        services.AddSingleton<IEventRepository>(
+            _ => new EventRepository(_.GetRequiredService<LocalDBService>()));
+        services.AddSingleton<EventService>();
+        services.AddTransient<MainViewModel>(
+            _ => new MainViewModel(dataDirectory, _.GetRequiredService<EventService>()));
 
         Services = services.BuildServiceProvider();
     }

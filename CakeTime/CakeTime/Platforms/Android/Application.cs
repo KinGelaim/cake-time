@@ -7,9 +7,9 @@ using Avalonia.Android;
 namespace CakeTime;
 
 [Application]
-public class Application : AvaloniaAndroidApplication<App>
+public class MainApplication : AvaloniaAndroidApplication<App>
 {
-    protected Application(nint javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+    protected MainApplication(nint javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
     {
     }
 

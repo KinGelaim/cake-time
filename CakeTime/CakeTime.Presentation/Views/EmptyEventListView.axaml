@@ -1,11 +1,44 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:CakeTime.Presentation.Controls;assembly=CakeTime.Presentation"
              x:Class="CakeTime.Presentation.Views.EmptyEventListView">
-    <Grid>
-        <TextBlock
-            Text="Событий пока нет"
-            FontSize="28"
+    <Grid RowDefinitions="90*,10*">
+        <controls:OutlinedText
+            Grid.Row="0"
+            Text="Здесь пока пусто"
+            FontSize="48"
+            Fill="#FFBC5A"
+            Stroke="#000000"
+            StrokeThickness="1.4"
+            Width="270"
+            Height="150"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"/>
+
+        <Grid
+            Grid.Row="1"
+            ColumnDefinitions="30*,20*,20*,20*"
+            RowDefinitions="30*,30*,30*">
+            <controls:OutlinedText
+                Grid.Column="0"
+                Grid.ColumnSpan="3"
+                Grid.Row="0"
+                Text="Добавьте первое событие"
+                FontSize="36"
+                Fill="#FF8E58"
+                Stroke="#000000"
+                StrokeThickness="1.4"
+                Height="100"
+                VerticalAlignment="Top"/>
+
+            <Image
+                Grid.Column="3"
+                Grid.Row="0"
+                Source="avares://CakeTime.Presentation/Assets/arrow.png"
+                Height="70"
+                Stretch="Uniform"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"/>
+        </Grid>
     </Grid>
 </UserControl>

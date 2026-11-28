@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CakeTime.Application/CakeTime.Application.csproj" />
+  <Project Path="CakeTime.Domain/CakeTime.Domain.csproj" />
+  <Project Path="CakeTime.Infrastructure/CakeTime.Infrastructure.csproj" />
+  <Project Path="CakeTime.Presentation/CakeTime.Presentation.csproj" />
+  <Project Path="CakeTime/CakeTime.csproj" />
+</Solution>

@@ -91,4 +91,8 @@
       <ProjectReference Include="..\CakeTime.Presentation\CakeTime.Presentation.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Platforms\Android\Resources\drawable\" />
+    </ItemGroup>
+
 </Project>

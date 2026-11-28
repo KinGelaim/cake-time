@@ -1,4 +1,5 @@
 using CakeTime.Application;
+using CakeTime.Domain;
 using CakeTime.Infrastructure.Environment;
 using CakeTime.Presentation.Views;
 
@@ -33,7 +34,8 @@ public partial class MainViewModel : NotificationObject
 
     public MainViewModel(
         EventService eventService,
-        NotificationSettingsService notificationSettingsService)
+        NotificationSettingsService notificationSettingsService,
+        NotificationService notificationService)
     {
         _eventService = eventService;
         _notificationSettingsService = notificationSettingsService;
@@ -62,6 +64,8 @@ public partial class MainViewModel : NotificationObject
         SettingsContent = new SettingsContent(settingsViewModel);
 
         _eventService.EventsChanged += CheckCurrentEventListContent;
+        _eventService.EventsChanged += notificationService.RecalculateNotifications;
+        _notificationSettingsService.SettingsChanged += notificationService.RecalculateNotifications;
 
         _currentContent = GetCurrentEventListContent();
 

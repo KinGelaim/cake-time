@@ -16,13 +16,22 @@ public static class MauiProgram
             .ConfigureFonts(fonts => fonts.AddFont("DroidSansMono.ttf", "DroidSansMono"));
 
         builder.Services.AddTransient<MainViewModel>();
+
         builder.Services.AddSingleton<IEventRepository, EventRepository>();
         builder.Services.AddSingleton<EventService>();
+
         builder.Services.AddSingleton<INotificationSettingsRepository, NotificationSettingsRepository>();
         builder.Services.AddSingleton<NotificationSettingsService>();
 
+        builder.Services.AddSingleton<NotificationService>();
+
 #if DEBUG
         builder.Logging.AddDebug();
+#endif
+
+#if ANDROID
+        builder.Services.AddSingleton<INotificationManagerService, Platforms.Android.Services.NotificationManagerService>();
+        builder.Services.AddSingleton<IPermissionsService, Platforms.Android.Services.PermissionsService>();
 #endif
 
         return builder.Build();

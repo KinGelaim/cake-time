@@ -1,0 +1,14 @@
+<Solution>
+  <Project Path="CakeTime.Android/CakeTime.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="CakeTime.Application/CakeTime.Application.csproj" Id="007350ac-839e-409d-b730-ea96edec89d1" />
+  <Project Path="CakeTime.Browser/CakeTime.Browser.csproj" />
+  <Project Path="CakeTime.Desktop/CakeTime.Desktop.csproj" />
+  <Project Path="CakeTime.Domain/CakeTime.Domain.csproj" Id="77cb9496-197c-484b-9d17-9fded06f2f33" />
+  <Project Path="CakeTime.Infrastructure/CakeTime.Infrastructure.csproj" Id="3751f650-3374-485d-a94a-aeb37a7441d5" />
+  <Project Path="CakeTime.iOS/CakeTime.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="CakeTime.Presentation/CakeTime.Presentation.csproj" />
+</Solution>

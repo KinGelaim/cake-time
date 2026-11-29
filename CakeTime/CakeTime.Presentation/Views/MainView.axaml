@@ -3,16 +3,147 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:CakeTime.Presentation.ViewModels"
+             xmlns:views="using:CakeTime.Presentation.Views"
+             xmlns:controls="using:CakeTime.Presentation.Controls"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="CakeTime.Presentation.Views.MainView"
              x:DataType="vm:MainViewModel">
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+    <UserControl.Styles>
+        <Style Selector="Button.navItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Template">
+                    <ControlTemplate>
+                        <ContentPresenter Content="{TemplateBinding Content}"/>
+                    </ControlTemplate>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <UserControl.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:EventsListViewModel}">
+            <views:EventsListView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EmptyEventListViewModel}">
+            <views:EmptyEventsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CalendarViewModel}">
+            <views:CalendarView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EventAddViewModel}">
+            <views:EventFormView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EventEditViewModel}">
+            <views:EventFormView/>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#FF9FF5E4" Offset="0.0144"/>
+                <GradientStop Color="#FFC9F6AC" Offset="0.6309"/>
+                <GradientStop Color="#FFC8F7AA" Offset="0.6416"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Image
+            Source="avares://CakeTime.Presentation/Assets/Images/balloons.png"
+            Stretch="UniformToFill"
+            Opacity="0.4"/>
+
+        <Grid RowDefinitions="Auto,*,Auto">
+            <Border Grid.Row="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0.23,0.65" EndPoint="0.75,0.35">
+                        <GradientStop Color="#99FFFDFF" Offset="0.38"/>
+                        <GradientStop Color="#99BFF2AD" Offset="0.66"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid RowDefinitions="Auto,*">
+                    <controls:TextOutlineControl
+                        Text="Cake Time!"
+                        FontSize="38"
+                        TextColor="#FFFF8E58"
+                        OutlineColor="#FF000000"
+                        OutlineThickness="1.4"
+                        Height="50"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+
+                    <Image
+                        Grid.Row="0"
+                        Source="avares://CakeTime.Presentation/Assets/Images/cake_icon.png"
+                        Width="80"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,5,5,0"/>
+
+                    <Border
+                        Grid.Row="1"
+                        Height="5"
+                        VerticalAlignment="Top">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#4015AC2C" Offset="0.2"/>
+                                <GradientStop Color="#3043D15F" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <ContentControl
+                Grid.Row="1"
+                Content="{Binding CurrentViewModel}"/>
+
+            <Border Grid.Row="2">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#50FFFFFF" Offset="0.6643"/>
+                        <GradientStop Color="#CCFFC1FB" Offset="1.3071"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid ColumnDefinitions="*,*,*,*">
+                    <Button Grid.Column="0" Classes="navItem" Command="{Binding ShowEventsCommand}">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Image Source="avares://CakeTime.Presentation/Assets/Images/events_list_icon.png" Width="48"/>
+                            <TextBlock Text="События" Foreground="#FF000000" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Column="1" Classes="navItem" Command="{Binding ShowCalendarCommand}">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Image Source="avares://CakeTime.Presentation/Assets/Images/calendar_icon.png" Width="48"/>
+                            <TextBlock Text="Календарь" Foreground="#FF000000" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Column="2" Classes="navItem" Command="{Binding ShowSettingsCommand}">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Image Source="avares://CakeTime.Presentation/Assets/Images/settings_icon.png" Width="48"/>
+                            <TextBlock Text="Настройки" Foreground="#FF000000" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Column="3" Classes="navItem" Command="{Binding ShowAddEventCommand}">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Image
+                                Source="avares://CakeTime.Presentation/Assets/Images/gift.png"
+                                Width="80"
+                                Margin="0,-50,0,0"/>
+                            <TextBlock Text="Добавить событие" Foreground="#FF000000" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
 </UserControl>

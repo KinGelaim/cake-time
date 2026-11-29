@@ -1,6 +1,9 @@
 using System;
 using Avalonia;
+using CakeTime.Domain;
 using CakeTime.Presentation;
+using CakeTime.Presentation.DI;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CakeTime.Desktop;
 
@@ -15,8 +18,15 @@ sealed class Program
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
+    {
+        var services = new ServiceCollection();
+        services.AddCakeTimeServices();
+        services.AddSingleton<IStoragePathProvider, DesktopStoragePathProvider>();
+        App.Services = services.BuildServiceProvider();
+
+        return AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace();
+    }
 }

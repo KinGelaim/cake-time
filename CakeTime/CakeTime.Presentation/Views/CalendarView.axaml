@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CakeTime.Presentation.ViewModels"
+             x:Class="CakeTime.Presentation.Views.CalendarView"
+             x:DataType="vm:CalendarViewModel">
+    <TextBlock
+        Text="Календарь"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"/>
+</UserControl>

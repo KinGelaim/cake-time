@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CakeTime.Presentation.ViewModels"
+             xmlns:models="using:CakeTime.Presentation.Models"
+             xmlns:conv="using:CakeTime.Presentation.Converters"
+             x:Class="CakeTime.Presentation.Views.EventsListView"
+             x:DataType="vm:EventsListViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button.eventItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Template">
+                        <ControlTemplate>
+                            <ContentPresenter Content="{TemplateBinding Content}"/>
+                        </ControlTemplate>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <conv:DaysUntilToTextConverter x:Key="DaysUntilToText"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding EventsGroups}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:EventDataGroup">
+                    <StackPanel>
+                        <Border
+                            Margin="10"
+                            Padding="0,5"
+                            Background="#CC98FE58"
+                            BorderBrush="#FF3EB489"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            HorizontalAlignment="Stretch">
+                            <TextBlock Text="{Binding Title}" HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding Events}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:EventDataView">
+                                    <Button Classes="eventItem" Command="{Binding EditCommand}">
+                                        <Grid ColumnDefinitions="80,*" RowDefinitions="*,*,*">
+                                            <Border
+                                                Grid.RowSpan="3"
+                                                Width="60"
+                                                Height="80"
+                                                CornerRadius="10"
+                                                BorderThickness="5"
+                                                BorderBrush="#FF70D577"
+                                                Background="#FF70D577"
+                                                HorizontalAlignment="Right">
+                                                <Image
+                                                    Source="avares://CakeTime.Presentation/Assets/Images/Avatars/human1.png"
+                                                    Width="60"/>
+                                            </Border>
+
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                Text="{Binding DateText}"
+                                                Margin="0,0,8,0"
+                                                HorizontalAlignment="Right"/>
+
+                                            <Border
+                                                Grid.Column="1"
+                                                Grid.Row="1"
+                                                Background="#CC3DD9A0"
+                                                CornerRadius="5"
+                                                Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding Name}" Margin="8"/>
+                                            </Border>
+
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                Grid.Row="2"
+                                                Text="{Binding DaysUntil, Converter={StaticResource DaysUntilToText}}"
+                                                Margin="0,0,8,0"
+                                                HorizontalAlignment="Right"/>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</UserControl>

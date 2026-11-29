@@ -1,0 +1,181 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CakeTime.Presentation.ViewModels"
+             xmlns:models="using:CakeTime.Presentation.Models"
+             xmlns:conv="using:CakeTime.Presentation.Converters"
+             x:Class="CakeTime.Presentation.Views.EventFormView"
+             x:DataType="vm:EventViewModelBase">
+    <UserControl.Styles>
+        <Style Selector="Border.inputField > TextBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <conv:NullToVisibilityConverter x:Key="NullToVisibility"/>
+            <conv:ErrorToBrushConverter x:Key="ErrorToBrush"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <Grid
+            ColumnDefinitions="60,*,*,*,60"
+            RowDefinitions="40,29,Auto,20,Auto,10,*">
+            <Grid
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.ColumnSpan="5"
+                ColumnDefinitions="*,Auto,*">
+                <Button
+                    Grid.Column="0"
+                    Content="Именинник"/>
+
+                <Border
+                    Grid.Column="1"
+                    Width="5"
+                    Background="#FFFFFFFF"/>
+
+                <Button
+                    Grid.Column="2"
+                    Content="Событие"/>
+            </Grid>
+
+            <Border
+                Grid.Row="2"
+                Grid.Column="1"
+                Grid.ColumnSpan="3"
+                Width="145"
+                CornerRadius="40"
+                BorderThickness="5"
+                BorderBrush="#FF70D577"
+                Background="#FF70D577">
+                <Image
+                    Source="avares://CakeTime.Presentation/Assets/Images/Avatars/human1.png"
+                    Width="145"/>
+            </Border>
+
+            <StackPanel
+                Grid.Row="4"
+                Grid.Column="1"
+                Grid.ColumnSpan="3"
+                Spacing="10">
+                <Border
+                    Classes="inputField"
+                    CornerRadius="10"
+                    Background="#503DD9A0"
+                    Padding="10,0"
+                    BorderThickness="1"
+                    BorderBrush="{Binding NameError, Converter={StaticResource ErrorToBrush}}">
+                    <TextBox
+                        Text="{Binding EventData.Name, Mode=TwoWay}"
+                        PlaceholderText="Имя*"/>
+                </Border>
+                <TextBlock
+                    Text="{Binding NameError}"
+                    Foreground="Red"
+                    IsVisible="{Binding NameError, Converter={StaticResource NullToVisibility}}"/>
+
+                <Grid
+                    RowDefinitions="Auto,Auto,Auto"
+                    ColumnDefinitions="Auto,*,Auto">
+                    <Border
+                        Classes="inputField"
+                        Grid.Column="0"
+                        Width="80"
+                        CornerRadius="10"
+                        Background="#503DD9A0"
+                        Padding="10,0"
+                        BorderThickness="1"
+                        BorderBrush="{Binding DayError, Converter={StaticResource ErrorToBrush}}">
+                        <TextBox
+                            Text="{Binding DayText, Mode=TwoWay}"
+                            PlaceholderText="День*"
+                            MaxLength="2"/>
+                    </Border>
+
+                    <Border
+                        Classes="inputField"
+                        Grid.Column="1"
+                        CornerRadius="10"
+                        Background="#503DD9A0"
+                        Padding="10,0"
+                        Margin="10,0"
+                        BorderThickness="1"
+                        BorderBrush="{Binding MonthError, Converter={StaticResource ErrorToBrush}}">
+                        <ComboBox
+                            ItemsSource="{Binding Months}"
+                            SelectedItem="{Binding SelectedMonth, Mode=TwoWay}"
+                            DisplayMemberBinding="{Binding Name, x:DataType=models:MonthItem}"
+                            PlaceholderText="Месяц*"/>
+                    </Border>
+
+                    <Border
+                        Classes="inputField"
+                        Grid.Column="2"
+                        Width="80"
+                        CornerRadius="10"
+                        Background="#503DD9A0"
+                        Padding="10,0">
+                        <TextBox
+                            Text="{Binding YearText, Mode=TwoWay}"
+                            PlaceholderText="Год"
+                            MaxLength="4"/>
+                    </Border>
+
+                    <TextBlock
+                        Grid.Row="1"
+                        Grid.ColumnSpan="3"
+                        Text="{Binding DayError}"
+                        Foreground="Red"
+                        IsVisible="{Binding DayError, Converter={StaticResource NullToVisibility}}"/>
+                    <TextBlock
+                        Grid.Row="2"
+                        Grid.ColumnSpan="3"
+                        Text="{Binding MonthError}"
+                        Foreground="Red"
+                        IsVisible="{Binding MonthError, Converter={StaticResource NullToVisibility}}"/>
+                </Grid>
+
+                <Border
+                    Classes="inputField"
+                    CornerRadius="10"
+                    Background="#503DD9A0"
+                    Padding="10,0">
+                    <TextBox
+                        Text="{Binding EventData.Comment, Mode=TwoWay}"
+                        PlaceholderText="Вишлист (необязательно)"
+                        Height="120"
+                        AcceptsReturn="True"
+                        TextWrapping="Wrap"
+                        VerticalAlignment="Top"/>
+                </Border>
+            </StackPanel>
+
+            <Grid
+                Grid.Row="6"
+                Grid.Column="1"
+                Grid.ColumnSpan="3"
+                ColumnDefinitions="*,Auto"
+                Height="40">
+                <Button
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    Content="Отменить"
+                    Foreground="#FF623632"
+                    Background="#90F48FB6"
+                    Command="{Binding CloseEventCommand}"/>
+
+                <Button
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    Content="Сохранить"
+                    Foreground="#FF3D6232"
+                    Background="#9064DF17"
+                    Command="{Binding SaveEventCommand}"/>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -6,7 +6,7 @@
         xmlns:views="using:CakeTime.Presentation.Views"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="CakeTime.Presentation.Views.MainWindow"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/AppIcons/icon.ico"
         Title="CakeTime">
         <views:MainView />
 </Window>
